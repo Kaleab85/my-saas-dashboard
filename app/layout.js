@@ -1,5 +1,12 @@
+import { Inter } from "next/font/google";
 import { Geist, Geist_Mono } from "next/font/google";
+import Sidebar from "@/components/Sidebar";
 import "./globals.css";
+
+const inter = Inter({ 
+  subsets: ["latin"],
+  display: "swap",
+ });
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,9 +27,14 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${inter.className} antialiased`}
       >
-        {children}
+        <div className="flex">
+          <Sidebar />
+          <main className="flex-1 p-8 md:ml-64 min-h-screen">
+            {children}
+          </main>
+        </div>
       </body>
     </html>
   );
